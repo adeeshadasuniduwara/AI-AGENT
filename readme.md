@@ -1,7 +1,7 @@
-# ⚙️ MARK LVIII (58)
-### The Ultimate Cross-Platform Personal AI Assistant — By FatihMakes
+# ⚙️ AI AGENT
+### Cross-Platform Personal AI Assistant
 
-> 📺 **[Watch the full setup video on YouTube](https://www.youtube.com/@FatihMakes)**
+
 
 A real-time voice AI that can hear, see, speak, and control your computer — on any OS. Supports Windows, macOS, and Linux. Built on the Gemini Live API for native audio streaming, delivering zero subscriptions and total digital autonomy.
 
@@ -31,7 +31,7 @@ It **has a new face**. The HUD is one living screen: numbered panels wired to a 
 **Appearance** panel where the colour, background, motion, glow and every panel
 are yours to change, live.
 
-And it **runs the [Academy](https://whop.com/fatihmakes/products/fatihmakes-academy/)'s
+And it **runs compatible community
 plugins unchanged** — the same file that runs in Torvis loads here, including **Face Lock**, which keeps the computer locked until it has
 seen you, with your own **PIN** as the way back in.
 
@@ -132,7 +132,7 @@ Core; a choice you already made is kept.
 > 🎓 **The plugins are not in this repository.** WhatsApp, Telegram, Gmail and
 > Calendar control, the screen agent, Face Lock, Gesture Control, Holo Desk, Planet
 > Watch and the rest are given to members of the
-> **[FatihMakes Academy](https://whop.com/fatihmakes/products/fatihmakes-academy/)**.
+
 > Drop their files into `plugins/` and they run as they are.
 
 A plugin is written once and given to Academy members; the same file now loads in
@@ -186,7 +186,7 @@ you.
 | 🛰️ Living HUD | Numbered panels wired to the centre, a dock of round buttons, one pop-up at a time fitted to the window |
 | 🌀 Arc Core | A new centrepiece — bearing scale, turning rings, CPU and memory arcs, radar sweep, a voice line that follows the real audio |
 | 🎨 Appearance Panel | Centre, colour, background, motion, glow, glass, parallax, scanlines and which panels show — applied live |
-| 🧩 Academy Plugins, Unchanged | The plugin file that runs in Torvis loads here as it is — plugins come with the [FatihMakes Academy](https://whop.com/fatihmakes/products/fatihmakes-academy/) |
+| 🧩 Academy Plugins, Unchanged | The plugin file that runs in Torvis loads here as it is — plugins come with the community plugin authors |
 | 🔒 Face Lock & PIN | A plugin can lock the computer until it has seen you; your own PIN, kept only as a hash, unlocks it another way |
 | 🌦️ Real Weather | Numbers from MET Norway for any place, instead of a search page |
 | 🧵 Background Tasks | Long work runs beside the conversation — checkpointed every step, resumed after a restart, stopped, finished early or re-steered by voice |
@@ -920,7 +920,7 @@ It is held in memory only, deliberately: writing it to disk would make a fresh l
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/FatihMakes/Mark-LVIII.git
+git clone https://github.com/adeeshadasuniduwara/AI-AGENT.git
 cd Mark-LVIII
 python setup.py        # installs deps for YOUR OS + the browser automation engine
 python main.py
@@ -1003,7 +1003,7 @@ Mark LVIII/
 │                             #   The plugins themselves — WhatsApp, Telegram, Gmail,
 │                             #   Calendar, Screen agent, Face Lock, Gesture Control,
 │                             #   Holo Desk, Planet Watch and more — are not in this
-│                             #   repository: they are given to FatihMakes Academy
+│                             #   repository: they are distributed separately
 │                             #   members (link in "Academy plugins" above). Drop
 │                             #   their files in here and they run unchanged.
 ├── actions/                  # Bundled skills — each self-describes via a TOOL dict + handler
@@ -1139,5 +1139,5 @@ Engineered by a developer building a real-world JARVIS-style assistant.
 
 | Platform | Link |
 | --- | --- |
-| YouTube | [@FatihMakes](https://www.youtube.com/@FatihMakes) |
-| Instagram | [@fatihmakes](https://www.instagram.com/fatihmakes) |
+
+
