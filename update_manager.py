@@ -15,6 +15,17 @@ STATE_FILE = STATE_DIR / "update_state.json"
 class _Signals(QObject):
     finished = pyqtSignal(object)
 
+class _InstallWorker(QRunnable):
+    def __init__(self):
+        super().__init__()
+        self.signals = _Signals()
+    def run(self):
+        try:
+            install_update()
+            self.signals.finished.emit({'ok': True})
+        except Exception as exc:
+            self.signals.finished.emit({'error': str(exc)})
+
 class _CheckWorker(QRunnable):
     def __init__(self):
         super().__init__()
@@ -76,9 +87,11 @@ def install_update():
     subprocess.run(["git", "fetch", "--quiet", "origin", BRANCH], cwd=APP_ROOT, timeout=60, check=True)
     subprocess.run(["git", "merge", "--ff-only", f"origin/{BRANCH}"], cwd=APP_ROOT, timeout=60, check=True)
 
-class UpdateManager:
+class UpdateManager(QObject):
     def __init__(self, window):
+        super().__init__(window)
         self.window, self.pool, self._worker = window, QThreadPool.globalInstance(), None
+        self._install_worker = None
         toolbar = QToolBar("Application")
         toolbar.setObjectName("applicationUpdateToolbar")
         toolbar.setMovable(False)
@@ -96,10 +109,12 @@ class UpdateManager:
             return
         worker = _CheckWorker()
         self._worker = worker
-        worker.signals.finished.connect(lambda result: self._complete(result, manual))
+        self._last_manual = manual
+        worker.signals.finished.connect(self._complete)
         self.pool.start(worker)
-    def _complete(self, result, manual):
+    def _complete(self, result):
         self._worker = None
+        manual = getattr(self, '_last_manual', False)
         if result.get("error"):
             if manual: QMessageBox.warning(self.window, "Update check failed", result["error"])
             return
@@ -113,9 +128,18 @@ class UpdateManager:
             if answer == QMessageBox.StandardButton.Yes: self._install()
         elif manual: QMessageBox.information(self.window, "Updates", "You're up to date.")
     def _install(self):
-        try:
-            install_update()
-            QMessageBox.information(self.window, "Update installed", "Update installed. The application will restart.")
-            subprocess.Popen([sys.executable, *sys.argv], cwd=APP_ROOT)
-            self.window.close()
-        except Exception as exc: QMessageBox.critical(self.window, "Update failed", str(exc))
+        if self._install_worker is not None:
+            return
+        worker = _InstallWorker()
+        self._install_worker = worker
+        worker.signals.finished.connect(self._install_complete)
+        self.pool.start(worker)
+
+    def _install_complete(self, result):
+        self._install_worker = None
+        if result.get('error'):
+            QMessageBox.critical(self.window, 'Update failed', result['error'])
+            return
+        QMessageBox.information(self.window, 'Update installed', 'Update installed. The application will restart.')
+        subprocess.Popen([sys.executable, *sys.argv], cwd=APP_ROOT)
+        self.window.close()
