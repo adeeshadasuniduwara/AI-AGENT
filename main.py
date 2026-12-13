@@ -3075,6 +3075,11 @@ def _exit_process(code: int = 0) -> None:
 
 def main():
     ui = JarvisUI("face.png")
+    try:
+        from update_manager import UpdateManager
+        ui._update_manager = UpdateManager(ui._win)
+    except Exception as exc:
+        print(f"[Updater] unavailable: {exc}")
     holder: dict = {}
 
     def runner():
